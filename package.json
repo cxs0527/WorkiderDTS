@@ -1,0 +1,42 @@
+{
+  "name": "dts-workflow",
+  "version": "2.0.0",
+  "description": "DTS工作流 - 管理项目与常用文件夹，一键启动",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win portable",
+    "build-installer": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.dtsworkflow.app",
+    "productName": "DTS工作流",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "DTS工作流.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.2.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0"
+  }
+}
